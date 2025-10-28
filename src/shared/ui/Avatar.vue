@@ -1,11 +1,15 @@
 <template>
   <div :class="avatarClasses">
-    <img 
+    <NuxtImg 
       v-if="src" 
       :src="src" 
       :alt="alt"
+      width="150"
+      height="150"
+      loading="lazy"
+      format="webp"
       class="w-full h-full object-cover"
-    >
+    />
     <div v-else class="w-full h-full bg-gray-200 flex items-center justify-center">
       <span class="text-gray-500 font-medium">{{ initials }}</span>
     </div>

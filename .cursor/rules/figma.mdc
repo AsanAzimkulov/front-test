@@ -1,0 +1,11 @@
+---
+figma:
+  file: "https://www.figma.com/design/s9skivcnto1PtFZE2DEPzP/Front-Test-2024--Copy-"
+  alwaysApply: true
+---
+
+# Task
+Используй этот макет как истину
+
+# Context
+При работее с Figma используй абсолютные пути. При написании кода проекта - трансформируй абсолютные пути в относительные.

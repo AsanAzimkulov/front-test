@@ -4,14 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "cross-env NUXT_TELEMETRY_DISABLED=1 nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
     "@nuxt/devtools": "latest",
+    "@nuxt/image": "^1.11.0",
     "@nuxtjs/tailwindcss": "^6.12.1",
+    "cross-env": "^7.0.3",
     "nuxt": "^3.13.0",
     "typescript": "^5.4.5"
   },

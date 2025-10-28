@@ -17,6 +17,10 @@ interface Agent {
   reviews?: string
   isVerified?: boolean
   description: string
+  phone?: string
+  email?: string
+  experience?: string
+  specialization?: string
 }
 
 interface Props {

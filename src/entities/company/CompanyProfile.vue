@@ -30,7 +30,7 @@
     </Button>
     
     <!-- Tabs -->
-    <Tabs 
+    <CompanyTabs 
       :tabs="tabs"
       :active-tab="activeTab"
       @update:active-tab="updateActiveTab"

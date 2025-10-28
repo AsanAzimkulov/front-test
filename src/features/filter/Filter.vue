@@ -1,9 +1,9 @@
 <template>
-  <div>
+  <div class="relative">
     <!-- Filter Button -->
     <button
       :class="filterButtonClasses"
-      @click="openModal"
+      @click="toggleDropdown"
     >
       <span>{{ selectedOption?.label || 'Все товары и услуги' }}</span>
       <Icon 
@@ -12,14 +12,12 @@
       />
     </button>
     
-    <!-- Modal -->
-    <Modal 
-      :is-open="isModalOpen"
-      title="Товары и услуги"
-      @update:is-open="isModalOpen = $event"
-      @apply="applyFilter"
+    <!-- Dropdown (inline, no overlay) -->
+    <div 
+      v-if="isDropdownOpen"
+      class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50"
     >
-      <div class="space-y-4">
+      <div class="py-2">
         <!-- All Products -->
         <div 
           :class="getOptionClasses('all')"
@@ -93,7 +91,7 @@
           </div>
         </div>
       </div>
-    </Modal>
+    </div>
   </div>
 </template>
 
@@ -104,7 +102,7 @@ interface FilterOption {
   count?: number
 }
 
-const isModalOpen = ref(false)
+const isDropdownOpen = ref(false)
 
 const selectedOption = ref<FilterOption>({
   id: 'all',
@@ -119,17 +117,13 @@ const filterOptions = {
   blanket: { id: 'blanket', label: 'Покрывало', count: 1 }
 }
 
-const openModal = () => {
-  isModalOpen.value = true
+const toggleDropdown = () => {
+  isDropdownOpen.value = !isDropdownOpen.value
 }
 
 const selectOption = (optionId: string) => {
   selectedOption.value = filterOptions[optionId]
-}
-
-const applyFilter = () => {
-  // Emit filter change event
-  console.log('Filter applied:', selectedOption.value)
+  isDropdownOpen.value = false
 }
 
 const filterButtonClasses = computed(() => [
@@ -138,7 +132,7 @@ const filterButtonClasses = computed(() => [
 
 const dropdownIconClasses = computed(() => [
   'w-4 h-4 text-gray-500 transition-transform',
-  isModalOpen.value ? 'rotate-180' : ''
+  isDropdownOpen.value ? 'rotate-180' : ''
 ])
 
 const getOptionClasses = (optionId: string) => [

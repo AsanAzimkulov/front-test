@@ -2,11 +2,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   compatibilityDate: '2024-10-27',
   telemetry: false,
-  modules: [
-    '@nuxtjs/tailwindcss',
-    '@nuxtjs/google-fonts',
-    '@vueuse/nuxt'
-  ],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/google-fonts', '@vueuse/nuxt', '@nuxt/image'],
   googleFonts: {
     families: {
       Inter: [400, 500, 600],
@@ -29,14 +25,31 @@ export default defineNuxtConfig({
   },
   srcDir: 'src/',
   dir: {
-    pages: 'src/pages',
-    layouts: 'src/layouts',
-    components: 'src/components',
-    composables: 'src/composables',
-    utils: 'src/utils',
-    middleware: 'src/middleware',
-    plugins: 'src/plugins',
-    assets: 'src/assets',
-    public: 'src/public'
-  }
+    pages: 'pages',
+    layouts: 'layouts',
+    composables: 'composables',
+    utils: 'utils',
+    middleware: 'middleware',
+    plugins: 'plugins',
+    assets: 'assets',
+    public: 'public'
+  },
+  components: [
+    {
+      path: '~/shared/ui',
+      pathPrefix: false,
+    },
+    {
+      path: '~/widgets',
+      pathPrefix: false,
+    },
+    {
+      path: '~/features',
+      pathPrefix: false,
+    },
+    {
+      path: '~/entities',
+      pathPrefix: false,
+    }
+  ]
 })

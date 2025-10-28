@@ -1,22 +1,12 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <!-- Header -->
-    <Header />
-    
-    <!-- Main Content -->
-    <main class="container mx-auto px-8 py-8">
-      <!-- Company Info -->
-      <div class="mb-8">
-        <CompanyInfo :company="company" />
-      </div>
-      
-      <!-- Company Details -->
-      <CompanyDetails />
-    </main>
-    
-    <!-- Footer -->
-    <Footer />
-  </div>
+  <!-- Page Title -->
+<!--  <div class="mb-8">-->
+<!--    <h1 class="text-3xl font-semibold text-gray-900 mb-2">О компании</h1> TODO: H1 -->
+<!--    <p class="text-gray-600">Информация о нашей компании</p>-->
+<!--  </div>-->
+
+  <!-- Company Details -->
+  <CompanyDetails />
 </template>
 
 <script setup lang="ts">

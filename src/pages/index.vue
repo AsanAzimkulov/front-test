@@ -1,22 +1,17 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <!-- Header -->
-    <Header />
-    
-    <!-- Main Content -->
-    <main class="container mx-auto px-8 py-8">
-      <!-- Filter Section -->
-      <div class="mb-8">
-        <Filter />
-      </div>
-      
-      <!-- Products Grid -->
-      <ProductList :products="products" :show-actions="true" />
-    </main>
-    
-    <!-- Footer -->
-    <Footer />
+  <!-- Page Title -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-semibold text-gray-900 mb-2">Товары и услуги</h1>
+    <p class="text-gray-600">Найдено 4 объявления</p>
   </div>
+  
+  <!-- Filter Section -->
+  <div class="mb-8">
+    <Filter />
+  </div>
+  
+  <!-- Products Grid -->
+  <ProductList :products="products" :show-actions="true" />
 </template>
 
 <script setup lang="ts">
@@ -29,7 +24,10 @@ const products = [
     unit: '₽',
     views: 12,
     days: '2 дня',
-    status: 'promoted' as const
+    status: 'promoted' as const,
+    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop',
+    leftText: 'Продвигается',
+    buttonText: 'Купить'
   },
   {
     id: '2',
@@ -38,7 +36,9 @@ const products = [
     unit: '₽',
     views: 8,
     days: '1 день',
-    status: 'promote' as const
+    image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop',
+    leftText: '8 просмотров',
+    buttonText: 'Заказать'
   },
   {
     id: '3',
@@ -47,7 +47,10 @@ const products = [
     unit: '₽',
     views: 5,
     days: '3 дня',
-    status: 'hidden' as const
+    status: 'hidden' as const,
+    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop',
+    leftText: 'Скрыто',
+    buttonText: 'Связаться'
   },
   {
     id: '4',
@@ -55,7 +58,10 @@ const products = [
     price: '1 200',
     unit: '₽',
     views: 3,
-    days: '1 день'
+    days: '1 день',
+    image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop',
+    leftText: '3 просмотра',
+    buttonText: 'Купить'
   }
 ]
 

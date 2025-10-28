@@ -1,7 +1,7 @@
 <template>
   <div :class="cityClasses">
-    <Icon name="location" class="w-4 h-4 text-gray-900" />
-    <span class="text-gray-900">{{ city }}</span>
+    <Icon name="location" :size="16" class="text-gray-900" />
+    <span class="text-sm text-gray-900">{{ city }}</span>
   </div>
 </template>
 
@@ -13,6 +13,6 @@ interface Props {
 const props = defineProps<Props>()
 
 const cityClasses = computed(() => [
-  'flex items-center gap-1 px-2 py-1 bg-gray-100 rounded-lg'
+  'flex items-center gap-1 px-2 py-1 bg-gray-100 rounded-lg min-w-0'
 ])
 </script>
